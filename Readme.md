@@ -1,4 +1,4 @@
-::: {align="center"}
+<div align="center">
 # OpenCode CLI Toolkit
 
 **A practical, community-maintained reference for installing,
@@ -1544,4 +1544,4 @@ Copyright (c) MuhammadOsamaNawab.
 If this reference saves you time, consider starring the repository.
 
 [Back to top](#opencode-cli-toolkit)
-:::
+</div>
