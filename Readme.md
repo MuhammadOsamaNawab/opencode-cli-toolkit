@@ -1,86 +1,56 @@
-<div align="center">⚡ OpenCode CLI Toolkit
+⚡ OpenCode CLI Toolkit
 
-The practical reference for OpenCode developers
+A practical command reference and documentation hub for OpenCode CLI.
 
-A community-maintained collection of commands, configuration examples, server workflows, authentication guides, automation scripts, and troubleshooting notes for OpenCode CLI.
+""OpenCode" (https://img.shields.io/badge/OpenCode-CLI-8B5CF6?style=for-the-badge)" (https://opencode.ai/)
+""Documentation" (https://img.shields.io/badge/Documentation-Community-blue?style=for-the-badge)" (https://opencode.ai/docs/)
+""License" (https://img.shields.io/badge/License-MIT-green?style=for-the-badge)" (LICENSE)
 
-<br/>"OpenCode" (https://img.shields.io/badge/OpenCode-CLI-7C3AED?style=for-the-badge)
-"Documentation" (https://img.shields.io/badge/Docs-Community%20Reference-18181B?style=for-the-badge)
-"License" (https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
+Explore, configure, automate, and manage OpenCode from your terminal.
 
-Explore · Configure · Automate · Troubleshoot
+---
 
-"Documentation" (#-documentation) · "Quick Start" (#-quick-start) · "Commands" (#-cli-command-reference) · "Contributing" (#-contributing)
+📖 Table of Contents
 
-</div>---
+1. "Overview" (#-overview)
+2. "Installation" (#-installation)
+3. "Quick Start" (#-quick-start)
+4. "CLI Command Reference" (#-cli-command-reference)
+5. "Server Management" (#-server-management)
+6. "Models" (#-models)
+7. "Authentication" (#-authentication)
+8. "Sessions" (#-sessions)
+9. "MCP and Plugins" (#-mcp-and-plugins)
+10. "Configuration" (#-configuration)
+11. "Termux and Ubuntu" (#-termux-and-ubuntu)
+12. "Troubleshooting" (#-troubleshooting)
+13. "Security" (#-security)
+14. "Official Resources" (#-official-resources)
 
 📌 Overview
 
-OpenCode CLI Toolkit is an independent community reference for working with OpenCode from the terminal.
+OpenCode CLI Toolkit is an independent community-maintained reference for developers who use OpenCode.
 
-This repository brings useful OpenCode documentation and practical workflows together in one place, covering:
+This repository brings useful commands, examples, configuration guidance, and practical workflows together.
+
+What's covered:
 
 - CLI commands and options
-- Installation and environment setup
-- AI providers, authentication, and models
-- Interactive terminal usage
+- Installation and setup
+- AI providers and authentication
+- Model selection
 - Server hosting and remote access
-- Sessions and conversation management
+- Session management
 - MCP servers and plugins
-- Configuration and customization
-- Linux, Ubuntu, and Termux workflows
-- Automation and process management
-- Troubleshooting and security practices
+- Configuration
+- Linux, Ubuntu, and Termux
+- Automation and troubleshooting
 
-«Note: This is an independent community project. It is not affiliated with or maintained by the official OpenCode team.»
+«This is an independent community project and is not affiliated with the official OpenCode team.»
 
-📚 Documentation
+📥 Installation
 
-Section| Description
-Installation| Install and verify OpenCode
-CLI Reference| Commands, options, and examples
-Interactive TUI| Work with OpenCode in the terminal
-AI Providers| Configure provider credentials
-Models| Discover and select AI models
-Sessions| Manage and transfer sessions
-Server| Run OpenCode as a server
-Remote Access| Connect clients to a remote server
-Authentication| Manage credentials and access
-MCP| Configure Model Context Protocol servers
-Plugins| Install and manage plugins
-Configuration| Customize OpenCode behavior
-Termux & Ubuntu| Mobile and Linux workflows
-Automation| Scripts and background processes
-Troubleshooting| Common errors and solutions
-
-🚀 Quick Start
-
-1. Verify installation
-
-opencode --version
-
-2. View available commands
-
-opencode --help
-
-3. Start OpenCode
-
-opencode
-
-4. Open a project directory
-
-cd /path/to/project
-opencode .
-
-5. Run a one-time prompt
-
-opencode run "Explain the structure of this project"
-
-📦 Installation
-
-Use the official installation instructions for your operating system.
-
-Linux / macOS / WSL
+Install OpenCode using the official installer:
 
 curl -fsSL https://opencode.ai/install | bash
 
@@ -88,118 +58,106 @@ Verify the installation:
 
 opencode --version
 
-Official installation guide: https://opencode.ai/docs/
-
-⌨️ CLI Command Reference
-
-The following commands are useful starting points. Exact options and availability can vary between OpenCode releases.
-
-General commands
-
-Command| Purpose
-"opencode"| Launch interactive terminal UI
-"opencode ."| Open current project
-"opencode --help"| Display CLI help
-"opencode --version"| Display installed version
-"opencode run "prompt""| Execute a one-time prompt
-"opencode models"| List available models
-"opencode serve"| Start the server
-"opencode auth"| Manage provider credentials
-"opencode session"| Manage sessions
-"opencode mcp"| Manage MCP servers
-"opencode plugin"| Manage plugins
-
-Help commands
-
-Use the built-in help to inspect individual commands:
-
-opencode serve --help
-opencode run --help
-opencode auth --help
-opencode session --help
-opencode mcp --help
-opencode plugin --help
-
-Run with a specific model
-
-opencode run --model provider/model "Your prompt"
-
-Replace "provider/model" with a model identifier shown by:
-
-opencode models
-
-🖥️ Interactive Terminal UI
-
-Start the terminal interface:
-
-opencode
-
-Open a particular project:
-
-opencode /path/to/project
-
-Continue the previous session:
-
-opencode --continue
-
-Inspect available startup options:
+Display available commands:
 
 opencode --help
 
+🚀 Quick Start
+
+Start OpenCode:
+
+opencode
+
+Open the current directory as a project:
+
+opencode .
+
+Run a one-time prompt:
+
+opencode run "Explain this project"
+
+Check available models:
+
+opencode models
+
+⌨️ CLI Command Reference
+
+The following table explains the main OpenCode CLI commands.
+
+General Commands
+
+Command| Description
+"opencode"| Start the interactive terminal interface.
+"opencode ."| Open the current directory as a project.
+"opencode /path/to/project"| Open a specified project directory.
+"opencode --help"| Display command-line help.
+"opencode --version"| Display the installed version.
+"opencode run "prompt""| Execute a prompt without starting the interactive interface.
+"opencode models"| Display available AI models.
+"opencode serve"| Start the OpenCode server.
+"opencode auth"| Access authentication commands.
+"opencode session"| Access session management commands.
+"opencode mcp"| Access MCP management commands.
+"opencode plugin"| Access plugin management commands.
+
+Useful Help Commands
+
+Command| Description
+"opencode run --help"| Show options for running prompts.
+"opencode serve --help"| Show server options.
+"opencode auth --help"| Show authentication options.
+"opencode session --help"| Show session options.
+"opencode mcp --help"| Show MCP options.
+"opencode plugin --help"| Show plugin options.
+
+Copyable Command Examples
+
+Display version
+
+opencode --version
+
+Display help
+
+opencode --help
+
+Start interactive mode
+
+opencode
+
+Run a prompt
+
+opencode run "Write a Python script"
+
+Use a specific model
+
+opencode run --model provider/model "Your prompt"
+
+Replace "provider/model" with an available model identifier.
+
 🌐 Server Management
 
-OpenCode can run as a server, allowing supported clients to connect to its backend.
+OpenCode can run as a server for supported remote clients.
 
-Start a server
+Start the server
 
 opencode serve
 
-Listen on a specific address and port
+Set hostname and port
 
 opencode serve --hostname 0.0.0.0 --port 4096
 
-Common server options
+Server Options
 
-Option| Purpose
-"--hostname"| Set the listening hostname
-"--port"| Set the listening port
-"--cors"| Configure allowed browser origins
-"--service"| Enable service mode
-"--stdio"| Use standard input/output transport
+Option| Description
+"--hostname"| Set the server listening hostname.
+"--port"| Specify the server port.
+"--cors"| Configure allowed browser origins.
+"--service"| Enable service mode.
+"--stdio"| Use standard input/output transport.
 
 Check the options supported by your installed version:
 
 opencode serve --help
-
-Connect a client
-
-Where supported, a client can connect to the server's address:
-
-http://SERVER_IP:4096
-
-Do not expose a server publicly without configuring authentication and network security.
-
-🔐 Authentication & AI Providers
-
-OpenCode supports authentication with configured AI providers.
-
-Login
-
-opencode auth login
-
-List authenticated providers
-
-opencode auth list
-
-Logout
-
-opencode auth logout
-
-Inspect authentication options
-
-opencode auth --help
-
-Security: Never publish API keys, access tokens, credential exports, or private configuration files.
 
 🤖 Models
 
@@ -207,185 +165,145 @@ List available models:
 
 opencode models
 
-Use a model with a one-time prompt:
+Run a prompt using a selected model:
 
-opencode run --model provider/model "Write a Python script"
+opencode run --model provider/model "Explain this code"
 
-The actual model identifier depends on the provider and your configured credentials.
+The available models depend on your configured AI providers and credentials.
 
-💬 Session Management
+🔐 Authentication
 
-OpenCode provides commands for managing saved sessions.
+OpenCode provides authentication functionality for supported AI providers.
+
+Display available authentication commands:
+
+opencode auth --help
+
+Use the help output to verify the exact login, logout, and credential-management syntax for your installed version.
+
+Important: Never publish API keys, passwords, or authentication tokens.
+
+💬 Sessions
+
+OpenCode supports session management.
+
+Display available session commands:
 
 opencode session --help
 
-Examples:
+Use the installed CLI help to check supported session operations and their arguments.
 
-opencode session list
+🔌 MCP and Plugins
 
-opencode session export SESSION_ID
-
-opencode session import session.json
-
-Exporting session data may include private conversation content and project information. Review exported files before sharing them.
-
-🔌 MCP Servers
+MCP
 
 Model Context Protocol (MCP) allows OpenCode to connect to external tools and services.
 
-List configured servers:
-
-opencode mcp list
-
-Add a remote MCP server:
-
-opencode mcp add context7 --url https://mcp.context7.com/mcp
-
-Inspect MCP commands:
-
 opencode mcp --help
 
-Only connect to MCP servers you trust.
+Plugins
 
-🧩 Plugins
-
-List installed plugins:
-
-opencode plugin list
-
-Inspect plugin commands:
+OpenCode supports plugin functionality.
 
 opencode plugin --help
 
-The plugin interface and compatibility requirements may differ between major OpenCode versions.
+Always check compatibility and trust before connecting external services or installing third-party plugins.
 
 ⚙️ Configuration
 
-OpenCode supports configuration files for customizing providers, models, tools, agents, plugins, and other behavior.
+OpenCode supports configuration for models, providers, agents, tools, and other settings.
 
-Common locations include:
+Common configuration locations include:
 
-Project configuration:
-./opencode.json
-
-User configuration:
+opencode.json
 ~/.config/opencode/
-
-Authentication data:
 ~/.local/share/opencode/
 
-Configuration locations and supported fields can change. Consult the official configuration documentation before modifying files.
+Consult the official configuration documentation for the supported fields and file locations for your version.
 
-📱 Termux & Ubuntu Workflows
+📱 Termux and Ubuntu
 
-OpenCode can be used in Linux environments running through Termux, including Ubuntu installed with "proot-distro".
+OpenCode can also be used inside Ubuntu running through Termux.
 
-Enter Ubuntu
+Enter Ubuntu:
 
 proot-distro login ubuntu
 
-Verify OpenCode inside Ubuntu
+Check the OpenCode executable:
 
 which opencode
+
+Check its version:
+
 opencode --version
 
-Start OpenCode
+Start OpenCode:
 
 opencode
 
-Start the server
+Start a server:
 
 opencode serve --hostname 0.0.0.0 --port 4096
 
-Important: Commands installed inside Ubuntu may not be directly available in the Termux environment. Run them inside the correct environment.
-
-🔄 Background Process Management
-
-For Linux environments, GNU Screen can keep a terminal process running after you detach.
-
-Start a named session:
-
-screen -S opencode
-
-Run OpenCode inside it:
-
-opencode serve --hostname 0.0.0.0 --port 4096
-
-Detach:
-
-Ctrl + A, then D
-
-List sessions:
-
-screen -ls
-
-Reattach:
-
-screen -r opencode
-
-Screen is an external terminal utility, not an OpenCode command.
+Note: Commands installed inside Ubuntu may not be directly accessible from the Termux shell.
 
 🛠️ Troubleshooting
 
-Problem| Suggested check
-"opencode: command not found"| Check installation and PATH
-Wrong version| Run "opencode --version"
-Server unavailable| Check hostname, port, and process
-Authentication failure| Inspect provider credentials
-Model unavailable| Run "opencode models"
-MCP connection failure| Inspect server configuration and logs
-Plugin error| Check plugin compatibility
-Termux cannot find OpenCode| Verify the Ubuntu environment
+Problem| Suggested Solution
+"opencode: command not found"| Check installation and PATH.
+Incorrect version| Run "opencode --version".
+Server not accessible| Check hostname, port, and server process.
+Authentication failure| Check provider credentials.
+Model unavailable| Run "opencode models".
+MCP connection failure| Check MCP configuration and connectivity.
+Plugin errors| Check plugin compatibility.
+Termux cannot find OpenCode| Verify the correct Linux environment.
 
-Useful diagnostic commands
+Diagnostic Commands
 
 which opencode
 opencode --version
 opencode --help
 opencode serve --help
 
-🔒 Security Checklist
+🔒 Security
 
 - Never commit API keys or passwords.
-- Do not publish authentication exports.
-- Use strong server authentication.
-- Avoid exposing server ports directly to the internet.
-- Restrict access to trusted clients.
+- Protect authentication credentials.
+- Use authentication when hosting a server.
+- Avoid exposing server ports publicly without appropriate protection.
 - Review third-party plugins and MCP servers.
-- Keep OpenCode and its dependencies updated.
+- Keep OpenCode updated.
 
-📖 Official Resources
+🔗 Official Resources
 
-- "OpenCode Website" (https://opencode.ai/)
-- "Official Documentation" (https://opencode.ai/docs/)
-- "CLI Commands" (https://opencode.ai/docs/cli/commands)
-- "Configuration" (https://opencode.ai/docs/config/)
-- "Official GitHub Repository" (https://github.com/anomalyco/opencode)
+Resource| Link
+OpenCode Website| https://opencode.ai/
+Official Documentation| https://opencode.ai/docs/
+CLI Commands| https://opencode.ai/docs/cli/commands
+Configuration| https://opencode.ai/docs/config/
+Official GitHub| https://github.com/anomalyco/opencode
 
 🤝 Contributing
 
 Contributions are welcome!
 
 1. Fork this repository.
-2. Create a feature branch.
-3. Add or improve documentation.
-4. Verify commands against the relevant OpenCode version.
+2. Create a new branch.
+3. Improve documentation or add verified examples.
+4. Test commands against the relevant OpenCode version.
 5. Submit a pull request.
 
-Please include the OpenCode version and operating system when reporting command-related issues.
+Please mention the OpenCode version and operating system when submitting command-related changes.
 
 📄 License
 
-This project is licensed under the MIT License.
-
-See the "LICENSE" (LICENSE) file for details.
+This project is licensed under the MIT License. See "LICENSE" (LICENSE).
 
 ---
 
 <div align="center">OpenCode CLI Toolkit
 
-One place for practical OpenCode knowledge.
-
-Made for developers and the OpenCode community.
+One reference. Many workflows. Better development.
 
 </div>
